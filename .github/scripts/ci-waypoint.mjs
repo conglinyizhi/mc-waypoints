@@ -195,7 +195,7 @@ function doDeepCheck(jsonlPath, newName, newX, newZ, newDimension) {
       if (a.includes(b) || b.includes(a)) {
         warnings.push({
           type: 'name',
-          msg: `🔍 **名称相似**：与「${obj.name}」存在包含关系（\`${newName}\` ⇔ \`${obj.name}\`），可能是同一地点的别名或笔误`
+          msg: `🔍 **名称相似**：与「${obj.name}」存在包含关系（'${newName}' ⇔ '${obj.name}'），可能是同一地点的别名或笔误`
         })
       }
     }
