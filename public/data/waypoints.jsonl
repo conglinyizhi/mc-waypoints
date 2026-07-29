@@ -6,7 +6,6 @@
 {"id":"ci-1784116439-12","name":"末地传送门","x":-1450.5,"y":-19.5,"z":-271.5,"dimension":"overworld","category":"","note":"","contributor":"conglinyizhi","createdAt":"2026-07-15T11:53:59Z"}
 {"id":"ci-1784117251-13","name":"很简易小黑塔","x":-25,"y":1,"z":279,"dimension":"end","category":"","note":"据说很简易","contributor":"conglinyizhi","createdAt":"2026-07-15T12:07:31Z"}
 {"id":"ci-1784126082-14","name":"jwj 的小窝","x":450,"y":92,"z":262,"dimension":"overworld","category":"","note":"jwj 的家，附近包括甘蔗田、养殖牛、养殖粉毛羊、小麦农场等","contributor":"f1shjwj","createdAt":"2026-07-15T14:34:42Z"}
-{"id":"ci-1785316482-20","name":"凋零骷髅农场","x":1006,"y":204,"z":-2175,"dimension":"nether","category":"","note":"","contributor":"TuskedEvening0","createdAt":"2026-07-29T09:14:42Z"}
 {"id":"ci-1785316582-15","name":"凋零骷髅农场","x":1006,"y":204,"z":-2175,"dimension":"nether","category":"","note":"可能必须要主世界部分强加载","contributor":"R1Yue","createdAt":"2026-07-29T09:16:22Z"}
 {"id":"ci-1785316610-22","name":"岩浆怪农场","x":26,"y":128,"z":100,"dimension":"nether","category":"","note":"","contributor":"R1Yue","createdAt":"2026-07-29T09:16:50Z"}
 {"id":"ci-1785317315-16","name":"小黑塔","x":-228,"y":9,"z":279,"dimension":"end","category":"","note":"Ver 2","contributor":"TuskedEvening0","createdAt":"2026-07-29T09:28:35Z"}
