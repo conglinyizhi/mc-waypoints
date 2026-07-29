@@ -208,7 +208,9 @@ jobs:
           | 备注 | ${{ steps.parse.outputs.note }} |
           | 提交者 | @${{ github.event.issue.user.login }} |
 
-          ${WARN_SECTION}> 请维护者回复 \`通过\` / \`ok\` 确认写入，或 \`不通过\` / \`fail\` 拒绝。"
+          ${WARN_SECTION}> 请维护者回复 \`通过\` / \`ok\` 确认写入，或 \`不通过\` / \`fail\` 拒绝。
+
+          📬 @${{ github.repository_owner }}"
 
           if [ "${{ steps.deepcheck.outputs.count }}" = "0" ]; then
             gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" -b "✅ 深度查重未发现疑点"

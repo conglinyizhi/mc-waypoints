@@ -203,7 +203,7 @@ jobs:
 
           **说明**：${{ steps.parse.outputs.detail }}
 
-          > 请维护者回复 \`通过\` / \`ok\` 应用修正，或 \`不通过\` / \`fail\` 拒绝。"
+          > 请维护者回复 \`通过\` / \`ok\` 应用修正，或 \`不通过\` / \`fail\` 拒绝。\n\n📬 @${{ github.repository_owner }}"
 
           gh issue edit "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --add-label "$LABELS"
 
