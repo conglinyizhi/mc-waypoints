@@ -132,7 +132,7 @@ jobs:
           git push origin data
           git checkout main
           # GITHUB_TOKEN 推送不会级联触发其它 workflow，需显式唤醒 Pages 部署
-          gh workflow run "构建部署" --repo "${{ github.repository }}" || true
+          gh workflow run "构建部署" --repo "${{ github.repository }}" || echo "::warning::部署触发失败，请手动运行构建部署"
 
       - name: 直接写入完成
         if: >
@@ -340,6 +340,22 @@ jobs:
           echo "dimension=$(echo "$RESULT" | jq -r '.dimension')" >> $GITHUB_OUTPUT
           echo "note=$(echo "$RESULT" | jq -r '.note')" >> $GITHUB_OUTPUT
 
+          # 硬拦截：检查是否完全重复
+          DUP_CHECK=$(NAME="$(echo "$RESULT" | jq -r '.name')" X="$(echo "$RESULT" | jq -r '.x')" Z="$(echo "$RESULT" | jq -r '.z')" DIMENSION="$(echo "$RESULT" | jq -r '.dimension')" node .github/scripts/ci-waypoint.mjs deepcheck public/data/waypoints.jsonl)
+          DUP_COUNT=$(echo "$DUP_CHECK" | jq '[.warnings[] | select(.type == "duplicate")] | length')
+          if [ "$DUP_COUNT" -gt 0 ]; then
+            DUP_MSG=$(echo "$DUP_CHECK" | jq -r '[.warnings[] | select(.type == "duplicate") | .msg] | join("\n")')
+            gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" -b "🚫 **审核拒绝：完全重复**
+
+          ${DUP_MSG}
+
+          该坐标点已存在完全相同的记录，此提交被自动拒绝。"
+            gh issue edit "${{ github.event.issue.number }}" --repo "${{ github.repository }}" \
+              --add-label "ci:rejected" \
+              --remove-label "ci:pending"
+            exit 1
+          fi
+
           CONTRIBUTOR="${{ github.event.issue.user.login }}"
           ID="ci-$(date +%s)-${{ github.event.issue.number }}"
           CREATED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -377,7 +393,7 @@ jobs:
           git push origin data
           git checkout main
           # GITHUB_TOKEN 推送不会级联触发其它 workflow，需显式唤醒 Pages 部署
-          gh workflow run "构建部署" --repo "${{ github.repository }}" || true
+          gh workflow run "构建部署" --repo "${{ github.repository }}" || echo "::warning::部署触发失败，请手动运行构建部署"
 
       - name: 评论并关闭
         if: steps.gate.outputs.proceed == 'true' && steps.review.outputs.result == 'approved'

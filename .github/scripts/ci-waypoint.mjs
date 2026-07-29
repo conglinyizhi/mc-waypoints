@@ -174,7 +174,18 @@ function doDeepCheck(jsonlPath, newName, newX, newZ, newDimension) {
     let obj
     try { obj = JSON.parse(line) } catch { continue }
     if (!obj.name || !obj.dimension) continue
-    if (obj.name === newName && obj.dimension === newDimension) continue // 跳过精确重复
+    // 精确重复（同名 + 同维度 + 坐标完全相同）
+    if (obj.name === newName && obj.dimension === newDimension) {
+      const dx = Math.abs((obj.x ?? 0) - (newX ?? 0))
+      const dz = Math.abs((obj.z ?? 0) - (newZ ?? 0))
+      if (dx === 0 && dz === 0) {
+        warnings.push({
+          type: 'duplicate',
+          msg: `🚫 **完全重复**：已存在完全相同的「${obj.name}」(${obj.x}, ${obj.y}, ${obj.z}, ${obj.dimension})，ID: \`${obj.id}\`，无需重复提交`
+        })
+        continue
+      }
+    }
 
     // 坐标近似（同维度）
     if (obj.dimension === newDimension) {

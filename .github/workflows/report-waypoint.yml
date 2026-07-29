@@ -146,7 +146,7 @@ jobs:
           Closes #${{ github.event.issue.number }}"
           git push origin data
           git checkout main
-          gh workflow run "构建部署" --repo "${{ github.repository }}" || true
+          gh workflow run "构建部署" --repo "${{ github.repository }}" || echo "::warning::部署触发失败，请手动运行构建部署"
 
       - name: 直接修正完成
         if: >
@@ -362,7 +362,7 @@ jobs:
           Closes #${{ github.event.issue.number }}"
           git push origin data
           git checkout main
-          gh workflow run "构建部署" --repo "${{ github.repository }}" || true
+          gh workflow run "构建部署" --repo "${{ github.repository }}" || echo "::warning::部署触发失败，请手动运行构建部署"
 
       - name: 评论并关闭
         if: steps.gate.outputs.proceed == 'true' && steps.review.outputs.result == 'approved'
